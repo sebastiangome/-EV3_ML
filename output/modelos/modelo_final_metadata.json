@@ -46,6 +46,6 @@
     "prec10_ic95_sup": 0.7644
   },
   "scikit_learn": "1.8.0",
-  "python": "3.13.18",
+  "python": "3.12.16",
   "semilla": 42
 }

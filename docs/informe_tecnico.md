@@ -166,14 +166,14 @@ Efecto de optimizar (media pareada por pliegue, CV de 5 pliegues):
 
 | modelo | Δ AUC | Δ AP | Δ lift@10 % | Δ brecha | Δ ajuste (s) |
 |---|---|---|---|---|---|
-| LogisticRegression | -0,000 | 0,001 | 0,009 | 0,000 | 0,2 |
-| DecisionTree | 0,143 | 0,232 | 0,956 | -0,251 | -0,6 |
-| RandomForest | 0,004 | 0,007 | 0,031 | -0,005 | 62,5 |
-| ExtraTrees | 0,004 | 0,011 | 0,012 | -0,045 | 10,0 |
-| HistGradientBoosting | 0,007 | 0,018 | 0,092 | 0,030 | 10,6 |
+| LogisticRegression | -0,000 | 0,001 | 0,009 | 0,000 | -0,1 |
+| DecisionTree | 0,143 | 0,232 | 0,956 | -0,251 | -1,1 |
+| RandomForest | 0,004 | 0,007 | 0,031 | -0,005 | 64,7 |
+| ExtraTrees | 0,004 | 0,011 | 0,012 | -0,045 | 23,7 |
+| HistGradientBoosting | 0,007 | 0,018 | 0,092 | 0,030 | 4,9 |
 
 
-Lectura: optimizar transforma al árbol individual (0,689 → 0,832 de AUC al exigir `min_samples_leaf` = 50), mejora HistGradientBoosting (+0,018 de AP) y aporta ganancias menores a los bosques; en la regresión logística no cambia nada. **Costo vs precisión:** en Random Forest la ganancia de AP de 0,007 cuesta +63 s por ajuste; la elección del rango debe ponderar ese costo. La búsqueda de hiperparámetros usa tres pliegues del train y la reevaluación usa cinco pliegues del mismo train con los hiperparámetros ya elegidos. La validación es por tanto no anidada. La diferencia de AP también depende de la fracción usada para ajustar cada modelo (67 % y 80 %, respectivamente). El test quedó reservado durante EV3 para la evaluación final y ya se había examinado en EV2.
+Lectura: optimizar transforma al árbol individual (0,689 → 0,832 de AUC al exigir `min_samples_leaf` = 50), mejora HistGradientBoosting (+0,018 de AP) y aporta ganancias menores a los bosques; en la regresión logística no cambia nada. **Costo vs precisión:** en Random Forest la ganancia de AP de 0,007 cuesta +65 s por ajuste; la elección del rango debe ponderar ese costo. La búsqueda de hiperparámetros usa tres pliegues del train y la reevaluación usa cinco pliegues del mismo train con los hiperparámetros ya elegidos. La validación es por tanto no anidada. La diferencia de AP también depende de la fracción usada para ajustar cada modelo (67 % y 80 %, respectivamente). El test quedó reservado durante EV3 para la evaluación final y ya se había examinado en EV2.
 
 **Límite de los rangos:** varios óptimos quedaron en el borde (árbol `min_samples_leaf` = 50, regresión logística C = 10, HistGradientBoosting `learning_rate` = 0,03, `max_iter` = 500 y 63 hojas, Random Forest `max_features` = 0,4); ampliar los rangos podría mejorar el resultado y no se hizo por costo de cómputo.
 
@@ -186,12 +186,12 @@ CV de 5 pliegues agrupada por `song_key`, media ± desviación estándar:
 
 | modelo | AUC | ± AUC | AP | ± AP | lift@10 % | ± lift | brecha | ajuste (s) | latencia (ms/1000) |
 |---|---|---|---|---|---|---|---|---|---|
-| EnsambleMixto | 0,880 | 0,003 | 0,679 | 0,010 | 3,61 | 0,10 | 0,082 | 115 | 86 |
-| RandomForest | 0,871 | 0,004 | 0,667 | 0,012 | 3,57 | 0,08 | 0,127 | 78 | 30 |
-| ExtraTrees | 0,876 | 0,001 | 0,669 | 0,009 | 3,54 | 0,06 | 0,083 | 23 | 29 |
-| HistGradientBoosting | 0,871 | 0,004 | 0,658 | 0,008 | 3,48 | 0,06 | 0,056 | 14 | 27 |
-| DecisionTree | 0,832 | 0,004 | 0,588 | 0,011 | 3,17 | 0,09 | 0,060 | 5 | 9 |
-| LogisticRegression | 0,841 | 0,003 | 0,581 | 0,007 | 3,10 | 0,08 | 0,003 | 1 | 10 |
+| EnsambleMixto | 0,880 | 0,003 | 0,679 | 0,010 | 3,61 | 0,10 | 0,082 | 132 | 68 |
+| RandomForest | 0,871 | 0,004 | 0,667 | 0,012 | 3,57 | 0,08 | 0,127 | 81 | 21 |
+| ExtraTrees | 0,876 | 0,001 | 0,669 | 0,009 | 3,54 | 0,06 | 0,083 | 43 | 22 |
+| HistGradientBoosting | 0,871 | 0,004 | 0,658 | 0,008 | 3,48 | 0,06 | 0,056 | 8 | 25 |
+| DecisionTree | 0,832 | 0,004 | 0,588 | 0,011 | 3,17 | 0,09 | 0,060 | 4 | 9 |
+| LogisticRegression | 0,841 | 0,003 | 0,581 | 0,007 | 3,10 | 0,08 | 0,003 | 1 | 8 |
 
 
 El ensamble mixto promedia las probabilidades de Random Forest, ExtraTrees e HistGradientBoosting optimizados; su brecha es aproximada (promedio del AUC de entrenamiento de los miembros). Las desviaciones por pliegue son pequeñas (AUC ≤ 0,004), señal de estabilidad.
@@ -224,19 +224,19 @@ Regla fijada **antes** de abrir el test: KPI principal lift@10 %; elegibles los 
 
 | modelo | lift@10 % | ± lift | AP | AUC | brecha | ajuste (s) | latencia (ms/1000) | elegible |
 |---|---|---|---|---|---|---|---|---|
-| EnsambleMixto | 3,61 | 0,10 | 0,679 | 0,880 | 0,082 | 115 | 86 | sí |
-| RandomForest | 3,57 | 0,08 | 0,667 | 0,871 | 0,127 | 78 | 30 | sí |
-| ExtraTrees | 3,54 | 0,06 | 0,669 | 0,876 | 0,083 | 23 | 29 | sí |
-| HistGradientBoosting | 3,48 | 0,06 | 0,658 | 0,871 | 0,056 | 14 | 27 | sí |
-| DecisionTree | 3,17 | 0,09 | 0,588 | 0,832 | 0,060 | 5 | 9 | sí |
-| LogisticRegression | 3,10 | 0,08 | 0,581 | 0,841 | 0,003 | 1 | 10 | sí |
+| EnsambleMixto | 3,61 | 0,10 | 0,679 | 0,880 | 0,082 | 132 | 68 | sí |
+| RandomForest | 3,57 | 0,08 | 0,667 | 0,871 | 0,127 | 81 | 21 | sí |
+| ExtraTrees | 3,54 | 0,06 | 0,669 | 0,876 | 0,083 | 43 | 22 | sí |
+| HistGradientBoosting | 3,48 | 0,06 | 0,658 | 0,871 | 0,056 | 8 | 25 | sí |
+| DecisionTree | 3,17 | 0,09 | 0,588 | 0,832 | 0,060 | 4 | 9 | sí |
+| LogisticRegression | 3,10 | 0,08 | 0,581 | 0,841 | 0,003 | 1 | 8 | sí |
 
 
 Los seis modelos cumplen las condiciones de elegibilidad. Según la regla del notebook 05, EnsambleMixto, RandomForest y ExtraTrees quedan dentro del margen de una desviación estándar del lift@10 % del mejor modelo.
 
-**Decisión: RandomForest.** Entre los tres candidatos, el notebook selecciona el primero que aparece en `ORDEN_SIMPLICIDAD`. Por convención, ese orden sitúa a RandomForest antes que ExtraTrees y EnsambleMixto. El lift@10 % de RandomForest (3,57) y el de ExtraTrees (3,54) los sitúan en el mismo grupo de desempate. ExtraTrees presenta una brecha menor (0,083 frente a 0,127) y se ajusta más rápido (23 s frente a 78 s).
+**Decisión: RandomForest.** Entre los tres candidatos, el notebook selecciona el primero que aparece en `ORDEN_SIMPLICIDAD`. Por convención, ese orden sitúa a RandomForest antes que ExtraTrees y EnsambleMixto. El lift@10 % de RandomForest (3,57) y el de ExtraTrees (3,54) los sitúan en el mismo grupo de desempate. ExtraTrees presenta una brecha menor (0,083 frente a 0,127) y se ajusta más rápido (43 s frente a 81 s).
 
-Aporte al negocio: cumple los KPIs de ranking (AUC y lift; no cumple el gap < 0,05 ni el recall ≥ 0,75 heredados de EV2), es estable, no sobreajusta de forma severa, puntúa 1.000 canciones en unos 30 ms y se explica con importancia de variables. El modelo se guarda en `output/modelos/modelo_final.joblib` con sus metadatos.
+Aporte al negocio: cumple los KPIs de ranking (AUC y lift; no cumple el gap < 0,05 ni el recall ≥ 0,75 heredados de EV2), es estable, no sobreajusta de forma severa, puntúa 1.000 canciones en unos 21 ms y se explica con importancia de variables. El modelo se guarda en `output/modelos/modelo_final.joblib` con sus metadatos.
 
 ### 10.2 Sesgos y consideraciones éticas
 - **Dependencia del género.** Con género el AUC es 0,868 y sin género 0,713; la correlación entre la tasa de hit de cada género y su tasa de promoción es 0,91 (sin género 0,62). El recall de hits por género va del percentil 10 al 90 de 0,00 a 0,60 (sin género 0,04 a 0,38), y 12 de 85 géneros no tienen ningún hit promocionado. El modelo tiende a reforzar la exposición de lo ya popular.

@@ -33,6 +33,10 @@ pip install -r requirements.txt
 2. Con el entorno activado, ejecutar los notebooks **en orden** (*Restart Kernel & Run All*, eligiendo el kernel del entorno creado), o todos de una vez desde la raíz del proyecto: `python main.py notebooks` (acepta números para ejecutar solo algunos, por ejemplo `python main.py notebooks 03 04`).
 3. La búsqueda de hiperparámetros del notebook 04 adapta su paralelismo al equipo (núcleos físicos menos uno y 2 GB de RAM libre por trabajador, máximo 8). Se puede fijar con la variable de entorno `EV3_N_JOBS`, por ejemplo `EV3_N_JOBS=4`. Cambia solo el tiempo (unos 14 minutos en un Ryzen 7 5700X con 7 trabajadores; 23 minutos en serie), no los resultados.
 
+## Advertencia conocida
+
+Con el entorno de conda, el notebook 02 puede mostrar un `RuntimeWarning` de `threadpoolctl` ("Found Intel OpenMP ('libiomp') and LLVM OpenMP ('libomp') loaded at the same time"). Las dos librerías vienen de paquetes distintos del entorno. En las ejecuciones del proyecto en Windows no produjo fallos ni cambió los resultados, así que se puede ignorar. Si en otro equipo la ejecución se bloquea o se cierra, una alternativa (no probada en este proyecto) es agregar `nomkl` a las dependencias de conda de `environment.yml` y recrear el entorno.
+
 ## Estructura
 
 ```

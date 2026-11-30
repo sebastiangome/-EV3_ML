@@ -6,7 +6,7 @@ Resume el notebook `05_evaluacion_conclusiones`. Cifras de `output/tablas/05_eva
 
 - Regla fijada **antes** de abrir el test: KPI principal lift@10 %; elegibles los modelos con desviación del AUC ≤ 0,01, brecha ≤ 0,15 y latencia ≤ 250 ms por 1.000 canciones. Entre los que quedan dentro de una desviación estándar del mejor, se aplica el orden predefinido `ORDEN_SIMPLICIDAD`.
 - Los seis modelos son elegibles. EnsambleMixto, RandomForest y ExtraTrees quedan en **empate técnico** (lift@10 % entre 3,54 y 3,61). El orden predefinido, que es una convención del equipo, sitúa a RandomForest primero, y por eso es el seleccionado.
-- ExtraTrees tiene menor brecha (0,083 frente a 0,127) y menor tiempo de ajuste (23 s frente a 78 s): es una alternativa igualmente defendible. El ensamble mixto exige ajustar y mantener tres modelos.
+- ExtraTrees tiene menor brecha (0,083 frente a 0,127) y menor tiempo de ajuste (43 s frente a 81 s): es una alternativa igualmente defendible. El ensamble mixto exige ajustar y mantener tres modelos.
 
 ## Resultado en el test reservado
 
