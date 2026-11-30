@@ -6,9 +6,18 @@ El documento principal es **[`informe_tecnico.md`](docs/informe_tecnico.md)**: p
 
 ## Instalación
 
-Requiere Python 3.12 (con conda, el entorno lo instala solo). Elige **una** de las dos opciones; no las mezcles.
+Requiere Python 3.12. Elige **una** de las dos opciones; no las mezcles.
 
-### Opción A: venv + pip
+### Opción A: conda (recomendada)
+
+```bash
+conda env create -f environment.yml
+conda activate ml_spotify_ev3
+```
+
+Los paquetes científicos se instalan desde conda-forge y solo `lazypredict`, que no existe allí, se instala con pip dentro del mismo entorno.
+
+### Opción B: venv + pip
 
 ```bash
 python -m venv .venv
@@ -16,31 +25,13 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### Opción B: conda
-
-```bash
-conda env create -f environment.yml
-conda activate ml_spotify_ev3
-```
-
-`environment.yml` ya instala todo, incluidos los paquetes que solo existen en pip (`lazypredict`, `threadpoolctl`, `tqdm`); no hace falta ejecutar `pip install -r requirements.txt` después.
-
-Con otras versiones de las librerías las cifras pueden variar en el tercer decimal.
+`requirements.txt` y `environment.yml` fijan las mismas versiones. Si cambias una, cámbiala también en el otro archivo. Con otras versiones de las librerías las cifras pueden variar en el tercer decimal.
 
 ## Ejecución
 
 1. El notebook 01 usa `data/raw/Spotify_Tracks_Dataset.csv`. Si falta, descarga una copia desde [Hugging Face](https://huggingface.co/datasets/maharshipandya/spotify-tracks-dataset) y la guarda en esa ruta. También puedes colocar allí el CSV de [Kaggle](https://www.kaggle.com/datasets/maharshipandya/-spotify-tracks-dataset).
 2. Con el entorno activado, ejecutar los notebooks **en orden** (*Restart Kernel & Run All*, eligiendo el kernel del entorno creado), o todos de una vez desde la raíz del proyecto: `python main.py notebooks` (acepta números para ejecutar solo algunos, por ejemplo `python main.py notebooks 03 04`).
-
-| Notebook | Contenido | Duración orientativa (2 núcleos) |
-|---|---|---|
-| `01_datos_eda` | Preparación, calidad, partición agrupada y EDA | ~1 min |
-| `02_benchmark_lazypredict` | Comparación exploratoria y candidatos | ~1 min |
-| `03_genero_pca_segmentacion` | Representaciones del género, PCA y K-Means | ~4 min |
-| `04_modelos_optimizacion` | Modelos, ensambles, búsqueda de hiperparámetros y CV agrupada | ~40 min |
-| `05_evaluacion_conclusiones` | Selección, test único, sesgos, modelo final | ~3 min |
-
-El notebook 01 genera la partición y los datos procesados; los siguientes los reutilizan (el 03 los regenera si faltan). `python main.py` solo prepara los datos.
+3. La búsqueda de hiperparámetros del notebook 04 adapta su paralelismo al equipo (núcleos físicos menos uno y 2 GB de RAM libre por trabajador, máximo 8). Se puede fijar con la variable de entorno `EV3_N_JOBS`, por ejemplo `EV3_N_JOBS=4`. Cambia solo el tiempo (unos 14 minutos en un Ryzen 7 5700X con 7 trabajadores; 23 minutos en serie), no los resultados.
 
 ## Estructura
 
