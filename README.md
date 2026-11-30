@@ -4,11 +4,33 @@ Proyecto de la asignatura **MLY1101 Machine Learning** (EP3, Caso C). Clasifica 
 
 El documento principal es **[`informe_tecnico.md`](docs/informe_tecnico.md)**: problema, objetivos, KPIs, fuentes, EDA, metodología CRISP-DM, modelos, optimización, evaluación, sesgos y recomendaciones. Todas sus cifras salen de las tablas de `output/tablas/`.
 
-## Cómo ejecutarlo
+## Instalación
 
-1. Python 3.12 o superior; crear un entorno e instalar las versiones fijadas: `pip install -r requirements.txt` (alternativa: `conda env create -f environment.yml`). Con otras versiones de las librerías las cifras pueden variar en el tercer decimal.
-2. El notebook 01 usa `data/raw/Spotify_Tracks_Dataset.csv`. Si falta, descarga una copia desde [Hugging Face](https://huggingface.co/datasets/maharshipandya/spotify-tracks-dataset) y la guarda en esa ruta. También puedes colocar allí el CSV de [Kaggle](https://www.kaggle.com/datasets/maharshipandya/-spotify-tracks-dataset).
-3. Ejecutar los notebooks **en orden** con *Restart Kernel & Run All*, o todos de una vez: `python main.py notebooks` (acepta números para ejecutar solo algunos, por ejemplo `python main.py notebooks 03 04`).
+Requiere Python 3.12 (con conda, el entorno lo instala solo). Elige **una** de las dos opciones; no las mezcles.
+
+### Opción A: venv + pip
+
+```bash
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+### Opción B: conda
+
+```bash
+conda env create -f environment.yml
+conda activate ml_spotify_ev3
+```
+
+`environment.yml` ya instala todo, incluidos los paquetes que solo existen en pip (`lazypredict`, `threadpoolctl`, `tqdm`); no hace falta ejecutar `pip install -r requirements.txt` después.
+
+Con otras versiones de las librerías las cifras pueden variar en el tercer decimal.
+
+## Ejecución
+
+1. El notebook 01 usa `data/raw/Spotify_Tracks_Dataset.csv`. Si falta, descarga una copia desde [Hugging Face](https://huggingface.co/datasets/maharshipandya/spotify-tracks-dataset) y la guarda en esa ruta. También puedes colocar allí el CSV de [Kaggle](https://www.kaggle.com/datasets/maharshipandya/-spotify-tracks-dataset).
+2. Con el entorno activado, ejecutar los notebooks **en orden** (*Restart Kernel & Run All*, eligiendo el kernel del entorno creado), o todos de una vez desde la raíz del proyecto: `python main.py notebooks` (acepta números para ejecutar solo algunos, por ejemplo `python main.py notebooks 03 04`).
 
 | Notebook | Contenido | Duración orientativa (2 núcleos) |
 |---|---|---|
