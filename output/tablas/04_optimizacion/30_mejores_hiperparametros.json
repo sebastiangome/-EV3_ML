@@ -27,10 +27,10 @@
     }
   },
   "tiempo_busqueda_s": {
-    "LogisticRegression": 30.102368528999705,
-    "DecisionTree": 124.16378643799999,
-    "RandomForest": 564.7662680109997,
-    "ExtraTrees": 355.5849626299996,
-    "HistGradientBoosting": 230.4605723120003
+    "LogisticRegression": 29.338600999995833,
+    "DecisionTree": 101.01207040000008,
+    "RandomForest": 547.9835249000025,
+    "ExtraTrees": 583.312591599999,
+    "HistGradientBoosting": 118.55371699998796
   }
 }
