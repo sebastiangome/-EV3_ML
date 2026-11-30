@@ -15,6 +15,17 @@ Resume el notebook `05_evaluacion_conclusiones`. Cifras de `output/tablas/` (38 
 - Referencias: Dummy con AUC 0,500; regresión logística optimizada con AUC 0,839 y lift 3,12.
 - El test estuvo reservado durante EV3 y se evaluó una sola vez, después de fijar la regla de selección. Ya se había examinado en EV2, así que no es un conjunto totalmente desconocido.
 
+## Contraste con los KPI heredados de EV2
+
+| KPI | Meta | Resultado | Estado |
+|---|---|---|---|
+| AUC-ROC | ≥ 0,80 | 0,868 (test) | Cumplida |
+| Lift@10 % | ≥ 2,0 | 3,56 (test) | Cumplida |
+| Gap AUC | < 0,05 | 0,127 (train − validación, CV) | **No cumplida** |
+| Recall | ≥ 0,75 | 0,701 (umbral F1) · 0,357 (top-10 %) | **No cumplida** |
+
+No se calibró un umbral para recall ≥ 0,75; el uso recomendado es priorizar por ranking.
+
 ## Sesgos y limitaciones
 
 - **Género:** con género el AUC es 0,868 y sin género 0,713. La correlación entre la tasa de hit de cada género y su tasa de promoción es 0,91 (sin género 0,62). 12 de 85 géneros no tienen ningún hit promocionado, y el KPI de equidad (100 %) no se cumple (86 %).

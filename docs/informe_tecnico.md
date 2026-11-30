@@ -33,17 +33,19 @@ Se formula como clasificación binaria: `hit = 1` si la popularidad de la canci�
 
 ## 3. KPIs que resuelven el problema de negocio
 
-Metas propuestas por el equipo como referencia de aceptación (el punto de partida es la promoción al azar: lift 1,0).
+Metas definidas por el equipo (no un estándar externo). Las cuatro primeras se **heredan de EV2** y se mantienen como criterio de aceptación; las siguientes son metas propias de EV3 (el punto de partida es la promoción al azar: lift 1,0).
 
 | KPI | Definición | Meta | CV agrupada (5 pliegues) | Test | Estado |
 |---|---|---|---|---|---|
-| Lift@10 % | tasa de hits en el 10 % mejor puntuado ÷ tasa global | ≥ 3,0 | 3,57 ± 0,08 | 3,56 | Cumplida |
-| Precisión@10 % | proporción de hits entre las canciones promocionadas | ≥ 60 % | 75,0 % | 73,2 % | Cumplida |
-| AUC / Average precision | capacidad de ordenar hits sobre no hits | AUC ≥ 0,85 | 0,871 / 0,667 | 0,868 / 0,650 | Cumplida |
-| Estabilidad | desviación estándar del AUC entre pliegues | ≤ 0,01 | 0,004 | — | Cumplida |
-| Sobreajuste | AUC train − AUC validación | ≤ 0,15 | 0,127 | — | Cumplida |
-| Equidad por género | géneros (n ≥ 100, ≥ 10 hits) con al menos un hit promocionado | 100 % | — | 86 % (73/85) | No cumplida |
+| AUC-ROC (EV2) | capacidad de ordenar hits sobre no hits | ≥ 0,80 | 0,871 ± 0,004 | 0,868 | Cumplida |
+| Lift@10 % (EV2) | tasa de hits en el 10 % mejor puntuado ÷ tasa global | ≥ 2,0 | 3,57 ± 0,08 | 3,56 | Cumplida |
+| Gap AUC (EV2) | AUC train − AUC validación | < 0,05 | 0,127 | — | **No cumplida** |
+| Recall (EV2) | hits detectados entre todos los hits | ≥ 0,75 | — | 0,701 (umbral F1); 0,357 (top-10 %) | **No cumplida** |
+| Precisión@10 % (EV3) | proporción de hits entre las canciones promocionadas | ≥ 60 % | 75,0 % | 73,2 % | Cumplida |
+| Estabilidad (EV3) | desviación estándar del AUC entre pliegues | ≤ 0,01 | 0,004 | — | Cumplida |
+| Equidad por género (EV3) | géneros (n ≥ 100, ≥ 10 hits) con al menos un hit promocionado | 100 % | — | 86 % (73/85) | No cumplida |
 
+Frente a EV2, el modelo mejora AUC (0,866 → 0,868) y lift (3,43 → 3,56), pero no cumple el gap ni el recall. El gap es mayor, probablemente porque los ensambles de árboles ajustan mejor el train (no se midió la causa); en EV3 el criterio de selección admite brecha ≤ 0,15. El recall no se calibró: en EV2 una política de umbral por género lo llevaba a 0,79; en EV3 el uso recomendado es priorizar por ranking (top-10 %), donde el recall depende del presupuesto, y con el umbral que maximiza F1 es 0,70.
 
 Las métricas de umbral (precisión, recall, F1) se informan junto con las de ranking porque el desbalance (≈ 21 % de hits) hace engañoso el *accuracy*.
 
@@ -107,7 +109,7 @@ Notebook `03_genero_pca_segmentacion.ipynb`. Con regresión logística y HistGra
 
 - El género aporta muchísimo: sin género el AP es 0,323 (logística) y 0,392 (HGB); con multi-hot 0,580 y 0,640.
 - El multi-hot casi no se comprime: 10 componentes explican 16,5 % de la varianza y 40 explican 46,6 %.
-- La regla fijada (mayor AP medio entre ambos modelos; preferir la opción más simple si cae dentro de una desviación estándar) eligió **completo**. Solo para HGB la mejor opción fue **pca_40** (AP 0,664 frente a 0,640), pero la logística pierde mucho con PCA; PCA no resulta superior de forma general.
+- La regla fijada (mayor AP medio entre ambos modelos; preferir la opción más simple si cae dentro de una desviación estándar) eligió **completo**. Solo para HGB la mejor opción fue **pca_40** (AP 0,664 frente a 0,640), pero la logística pierde mucho con PCA; PCA no resulta superior de forma general; la regla promedia regresión logística e HistGradientBoosting, mientras que los modelos finales son de árboles y Random Forest y ExtraTrees no se probaron con PCA.
 
 ![Representaciones del género](../output/graficos/09_representaciones_genero.png)
 
@@ -142,7 +144,7 @@ Con hiperparámetros por defecto, el árbol individual logra AUC 0,689 (brecha 0
 
 - **Bagging reduce varianza:** al promediar árboles del bosque, el AUC de validación sube de 0,647 (1 árbol) a 0,865 (100) y 0,868 (200), con rendimientos decrecientes.
 - **Boosting reduce sesgo:** el AUC de validación sube de 0,748 (1 iteración) a 0,871 (400), mientras el de entrenamiento llega a 0,949: aparece una brecha y por eso se regulariza.
-- **Importancia de variables:** por permutación, `track_genre` es la más influyente (caída de AP 0,430); la siguiente, `instrumentalness_log`, solo 0,019. Con `feature_importances_` el género agregado es el grupo con mayor importancia (33 % de la importancia del Random Forest).
+- **Importancia de variables:** por permutación (calculada sobre ExtraTrees en el pliegue 0, no sobre el Random Forest seleccionado después), `track_genre` es la más influyente (caída de AP 0,430); la siguiente, `instrumentalness_log`, solo 0,019. Con `feature_importances_` el género agregado es el grupo con mayor importancia (33 % de la importancia del Random Forest).
 - Se usó HistGradientBoosting (scikit-learn) como implementación de boosting con histogramas, de la misma familia que LightGBM, sin dependencias adicionales.
 
 ![Curva de bagging](../output/graficos/14_curva_bagging.png)
@@ -172,6 +174,8 @@ Efecto de optimizar (media pareada por pliegue, CV de 5 pliegues):
 
 
 Lectura: optimizar transforma al árbol individual (0,689 → 0,832 de AUC al exigir `min_samples_leaf` = 50), mejora HistGradientBoosting (+0,018 de AP) y aporta ganancias menores a los bosques; en la regresión logística no cambia nada. **Costo vs precisión:** en Random Forest la ganancia de AP de 0,007 cuesta +63 s por ajuste; la elección del rango debe ponderar ese costo. La búsqueda de hiperparámetros usa tres pliegues del train y la reevaluación usa cinco pliegues del mismo train con los hiperparámetros ya elegidos. La validación es por tanto no anidada. La diferencia de AP también depende de la fracción usada para ajustar cada modelo (67 % y 80 %, respectivamente). El test quedó reservado durante EV3 para la evaluación final y ya se había examinado en EV2.
+
+**Límite de los rangos:** varios óptimos quedaron en el borde (árbol `min_samples_leaf` = 50, regresión logística C = 10, HistGradientBoosting `learning_rate` = 0,03, `max_iter` = 500 y 63 hojas, Random Forest `max_features` = 0,4); ampliar los rangos podría mejorar el resultado y no se hizo por costo de cómputo.
 
 ![Defecto vs optimizado](../output/graficos/16_defecto_vs_optimizado.png)
 
@@ -232,7 +236,7 @@ Los seis modelos cumplen las condiciones de elegibilidad. Según la regla del no
 
 **Decisión: RandomForest.** Entre los tres candidatos, el notebook selecciona el primero que aparece en `ORDEN_SIMPLICIDAD`. Por convención, ese orden sitúa a RandomForest antes que ExtraTrees y EnsambleMixto. El lift@10 % de RandomForest (3,57) y el de ExtraTrees (3,54) los sitúan en el mismo grupo de desempate. ExtraTrees presenta una brecha menor (0,083 frente a 0,127) y se ajusta más rápido (23 s frente a 78 s).
 
-Aporte al negocio: cumple los KPIs de ranking, es estable, no sobreajusta de forma severa, puntúa 1.000 canciones en unos 30 ms y se explica con importancia de variables. El modelo se guarda en `output/modelos/modelo_final.joblib` con sus metadatos.
+Aporte al negocio: cumple los KPIs de ranking (AUC y lift; no cumple el gap < 0,05 ni el recall ≥ 0,75 heredados de EV2), es estable, no sobreajusta de forma severa, puntúa 1.000 canciones en unos 30 ms y se explica con importancia de variables. El modelo se guarda en `output/modelos/modelo_final.joblib` con sus metadatos.
 
 ### 10.2 Sesgos y consideraciones éticas
 - **Dependencia del género.** Con género el AUC es 0,868 y sin género 0,713; la correlación entre la tasa de hit de cada género y su tasa de promoción es 0,91 (sin género 0,62). El recall de hits por género va del percentil 10 al 90 de 0,00 a 0,60 (sin género 0,04 a 0,38), y 12 de 85 géneros no tienen ningún hit promocionado. El modelo tiende a reforzar la exposición de lo ya popular.
