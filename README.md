@@ -32,7 +32,7 @@ src/benchmark.py     benchmark exploratorio (LazyPredict)
 src/graficos.py      gráficos del EDA
 output/graficos/     figuras · output/tablas/  cifras de cada etapa
 output/modelos/      modelo final (modelo_final.joblib) y metadatos
-docs/                informe técnico y notas metodológicas de las etapas 01 y 02
+docs/                informe técnico y notas por etapa: 1_eda, 2_modelo, 3_evaluacion
 ```
 
 ## Principios de validación

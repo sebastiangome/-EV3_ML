@@ -260,7 +260,7 @@ notebooks/           01_datos_eda · 02_benchmark_lazypredict · 03_genero_pca_s
                      04_modelos_optimizacion · 05_evaluacion_conclusiones
 src/                 pipeline.py (datos) · modelado.py (pipelines, CV, métricas) · benchmark.py · graficos.py
 output/graficos/     figuras · output/tablas/  cifras de cada etapa · output/modelos/  modelo final
-docs/                informe_tecnico.md y notas metodológicas de las etapas 01 y 02
+docs/                informe_tecnico.md y notas por etapa: 1_eda, 2_modelo, 3_evaluacion
 README.md            guía de ejecución
 ```
 
