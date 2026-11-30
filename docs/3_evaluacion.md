@@ -1,6 +1,6 @@
 # 3 · Evaluación — selección, test, sesgos y recomendaciones
 
-Resume el notebook `05_evaluacion_conclusiones`. Cifras de `output/tablas/` (38 a 48). El detalle está en [`informe_tecnico.md`](informe_tecnico.md), secciones 9 y 10.
+Resume el notebook `05_evaluacion_conclusiones`. Cifras de `output/tablas/05_evaluacion/` (38 a 48). El detalle está en [`informe_tecnico.md`](informe_tecnico.md), secciones 9 y 10.
 
 ## Selección de la solución (IE12)
 

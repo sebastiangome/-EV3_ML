@@ -3,7 +3,7 @@
 **Asignatura:** MLY1101 Machine Learning · **Evaluación:** EP3, Encargo con presentación · **Caso:** C (Spotify Tracks) · **Metodología:** CRISP-DM
 **Integrantes:** _(completar con los nombres del grupo)_
 
-Este documento es reproducible: todas las cifras salen de las tablas generadas por los cinco notebooks (`output/tablas/`) y los gráficos de `output/graficos/`. El procedimiento para regenerarlas está en la sección 11.
+Este documento es reproducible: todas las cifras salen de las tablas generadas por los cinco notebooks (`output/tablas/`, una subcarpeta por notebook) y los gráficos de `output/graficos/` (también una subcarpeta por notebook). El procedimiento para regenerarlas está en la sección 11.
 
 ## Resumen ejecutivo
 
@@ -69,8 +69,8 @@ Notebook `01_datos_eda.ipynb`. El EDA se hizo **solo sobre train**; el test se r
 
 **Géneros.** 18,1 % de las canciones son multigénero y hay 114 géneros distintos; las tasas de hit por género van de 0,0 % a 94,5 %. Una canción multigénero cuenta en cada género; por eso se conserva el multi-hot y no se elige una sola etiqueta.
 
-![Distribución de popularidad](../output/graficos/01_distribucion_popularidad.png)
-![Tasa de hit por género](../output/graficos/03_hit_rate_por_genero.png)
+![Distribución de popularidad](../output/graficos/01_eda/01_distribucion_popularidad.png)
+![Tasa de hit por género](../output/graficos/01_eda/03_hit_rate_por_genero.png)
 
 **Hallazgo clave.** Las variables de audio individualmente tienen correlación débil con el hit; la información está en interacciones y, sobre todo, en el género (ver sección 8.1). El EDA motiva comparar representaciones del género, sin asumir cuál es mejor.
 
@@ -111,7 +111,7 @@ Notebook `03_genero_pca_segmentacion.ipynb`. Con regresión logística y HistGra
 - El multi-hot casi no se comprime: 10 componentes explican 16,5 % de la varianza y 40 explican 46,6 %.
 - La regla fijada (mayor AP medio entre ambos modelos; preferir la opción más simple si cae dentro de una desviación estándar) eligió **completo**. Solo para HGB la mejor opción fue **pca_40** (AP 0,664 frente a 0,640), pero la logística pierde mucho con PCA; PCA no resulta superior de forma general; la regla promedia regresión logística e HistGradientBoosting, mientras que los modelos finales son de árboles y Random Forest y ExtraTrees no se probaron con PCA.
 
-![Representaciones del género](../output/graficos/09_representaciones_genero.png)
+![Representaciones del género](../output/graficos/03_genero_pca/09_representaciones_genero.png)
 
 ### 7.3 Aprendizaje no supervisado: K-Means sobre audio
 Se evaluó *k* de 2 a 10 con inercia, silueta y Davies-Bouldin; la regla fijada (mayor silueta entre 3 y 8) eligió **k = 8** (silueta 0,166, baja: los segmentos se solapan). Los segmentos son estables entre semillas y tienen perfiles distintos:
@@ -130,7 +130,7 @@ Se evaluó *k* de 2 a 10 con inercia, silueta y Davies-Bouldin; la regla fijada 
 
 Uso de negocio: el segmento de mayor tasa de hit es S6 (25,0 %) y el de menor es S0 (2,0 %). Como variable predictiva, el segmento aporta -0,0008 de AP en promedio (desviación 0,0026), por lo que **no se incorpora** al modelo: el género y el audio ya capturan esa información.
 
-![Segmentos K-Means](../output/graficos/12_segmentos_perfil.png)
+![Segmentos K-Means](../output/graficos/03_genero_pca/12_segmentos_perfil.png)
 
 ### 7.4 Modelos comparados
 Regresión logística (referencia lineal), árbol de decisión (modelo simple), **Random Forest** y **ExtraTrees** (bagging) e **HistGradientBoosting** (boosting). Todos con semilla fija 42 y el mismo preprocesamiento.
@@ -147,8 +147,8 @@ Con hiperparámetros por defecto, el árbol individual logra AUC 0,689 (brecha 0
 - **Importancia de variables:** por permutación (calculada sobre ExtraTrees en el pliegue 0, no sobre el Random Forest seleccionado después), `track_genre` es la más influyente (caída de AP 0,430); la siguiente, `instrumentalness_log`, solo 0,019. Con `feature_importances_` el género agregado es el grupo con mayor importancia (33 % de la importancia del Random Forest).
 - Se usó HistGradientBoosting (scikit-learn) como implementación de boosting con histogramas, de la misma familia que LightGBM, sin dependencias adicionales.
 
-![Curva de bagging](../output/graficos/14_curva_bagging.png)
-![Curva de boosting](../output/graficos/15_curva_boosting.png)
+![Curva de bagging](../output/graficos/04_optimizacion/14_curva_bagging.png)
+![Curva de boosting](../output/graficos/04_optimizacion/15_curva_boosting.png)
 
 ### 8.2 Optimización de hiperparámetros (IE9)
 Se usó `GridSearchCV` para los modelos baratos y `RandomizedSearchCV` para los ensambles (malla completa inviable), con CV agrupada de 3 pliegues y *average precision* como métrica. Los rangos se acotaron con criterio de dominio (profundidad, `min_samples_leaf`, `max_features`; `learning_rate`, iteraciones, hojas y L2 en boosting) y el número de árboles se fijó en 150.
@@ -177,7 +177,7 @@ Lectura: optimizar transforma al árbol individual (0,689 → 0,832 de AUC al ex
 
 **Límite de los rangos:** varios óptimos quedaron en el borde (árbol `min_samples_leaf` = 50, regresión logística C = 10, HistGradientBoosting `learning_rate` = 0,03, `max_iter` = 500 y 63 hojas, Random Forest `max_features` = 0,4); ampliar los rangos podría mejorar el resultado y no se hizo por costo de cómputo.
 
-![Defecto vs optimizado](../output/graficos/16_defecto_vs_optimizado.png)
+![Defecto vs optimizado](../output/graficos/04_optimizacion/16_defecto_vs_optimizado.png)
 
 ## 9. Evaluación de resultados con métricas apropiadas
 
@@ -215,7 +215,7 @@ Intervalos de confianza al 95 % (bootstrap de canciones agrupadas) del modelo se
 
 Con presupuesto fijo (top-10 %), por cada 1.000 canciones promocionadas se esperan 732 hits frente a 205 al azar (+526). El umbral de F1 se calculó con predicciones fuera de muestra de train, no con el test.
 
-![Ganancia y calibración](../output/graficos/18_test_ganancia_calibracion.png)
+![Ganancia y calibración](../output/graficos/05_evaluacion/18_test_ganancia_calibracion.png)
 
 ## 10. Selección de la solución, sesgos, limitaciones y recomendaciones
 
@@ -263,7 +263,7 @@ data/processed/      matrices de referencia exportadas por el EDA
 notebooks/           01_datos_eda · 02_benchmark_lazypredict · 03_genero_pca_segmentacion
                      04_modelos_optimizacion · 05_evaluacion_conclusiones
 src/                 pipeline.py (datos) · modelado.py (pipelines, CV, métricas) · benchmark.py · graficos.py
-output/graficos/     figuras · output/tablas/  cifras de cada etapa · output/modelos/  modelo final
+output/graficos/<etapa>/  figuras · output/tablas/<etapa>/  cifras de cada etapa · output/modelos/  modelo final
 docs/                informe_tecnico.md y notas por etapa: 1_eda, 2_modelo, 3_evaluacion
 README.md            guía de ejecución
 ```

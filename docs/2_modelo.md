@@ -1,6 +1,6 @@
 # 2 · Modelado — benchmark, género y PCA, K-Means, ensambles y optimización
 
-Reúne las notas metodológicas de los notebooks `02_benchmark_lazypredict`, `03_genero_pca_segmentacion` y `04_modelos_optimizacion`. Todas las cifras salen de `output/tablas/` (tablas 10 a 38). El detalle completo está en [`informe_tecnico.md`](informe_tecnico.md), secciones 7 y 8.
+Reúne las notas metodológicas de los notebooks `02_benchmark_lazypredict`, `03_genero_pca_segmentacion` y `04_modelos_optimizacion`. Todas las cifras salen de `output/tablas/02_benchmark/`, `03_genero_pca/` y `04_optimizacion/` (tablas 10 a 37). El detalle completo está en [`informe_tecnico.md`](informe_tecnico.md), secciones 7 y 8.
 
 ## Cómo ejecutar
 
